@@ -10,6 +10,7 @@ These instructions are optimized towards compiling [miTLS](https://github.com/mi
   * git for windows (comes with its own msys distribution)
   * msys
   * etc. etc.
+- **If you already have cygwin installed**: make sure it's cygwin64 (`uname -a`).
 - **If you already have cygwin installed**: open up a cygwin terminal, and run `where ocaml` and `where flexlink`. If you get anything at this stage, **clean up**. Possible culprits include:
   * cygwin packages for `ocaml` and `flexdll`; remove these!
   * leftover Wodi setup
