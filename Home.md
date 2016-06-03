@@ -18,9 +18,11 @@ These instructions are optimized towards compiling [miTLS](https://github.com/mi
 
 ### Run the installer
 
-Download and launch the installer from http://protz.github.io/ocaml-installer/; follow the setup instructions.
+Download and launch the installer from http://protz.github.io/ocaml-installer/; follow the setup instructions and **make sure all of the packages below are installed**.
 
-**Note**: on Windows 8.1 and above, the OCaml installer will fail to launch Cygwin's setup.exe. In that case, launch it manually (it has been downloaded to your desktop), and install the following packages:
+**Note**: on Windows 8.1 and above, the OCaml installer will fail to launch Cygwin's setup.exe. In that case, launch it manually (it has been downloaded to your desktop).
+
+Here's the list of packages you'll need (the installer doesn't pre-check all of them).
 - wget
 - make
 - automake
