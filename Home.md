@@ -15,7 +15,7 @@ These instructions are optimized towards compiling [miTLS](https://github.com/mi
   * cygwin packages for `ocaml` and `flexdll`; remove these!
   * leftover Wodi setup
   * leftover old OCaml setup (e.g. the old 3.11 installer, ocpwin, etc.)
-- Open up a `cmd.exe` prompt, and run `set`. If you have any environment variable for OCaml (e.g. `OCAMLLIB`), clean it up using your system properties -> environment variables dialog.
+- Open up a `cmd.exe` prompt, and run `set`. If you have any environment variable for OCaml (e.g. `OCAMLLIB`), clean it up using your system properties → environment variables dialog.
 
 ### Run the installer
 
