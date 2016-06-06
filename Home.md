@@ -35,6 +35,7 @@ Here's the list of packages you'll need (the installer doesn't pre-check all of 
 - libreadline
 - diffutils
 - unzip
+- wget
 - mingw64-x86_64-openssl
 - mingw64-x86_64-sqlite3
 - mingw64-x86_64-gmp
