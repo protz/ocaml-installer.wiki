@@ -57,7 +57,7 @@ Run `source ~/.bashrc` in any (open) terminals to get the new (proper) environme
 
 `opam install depext-cygwinports`
 
-Not strictly needed, but the special fixes in `fdopen`'s repository won't kick in until this is installed.
+Theoretically not needed now that the `x86_64-mingw32-*` packages are in the mainstream Cygwin repo, but the special fixes in `fdopen`'s repository won't kick in until this is installed.
 
 ### Install a bunch of opam packages
 
