@@ -93,6 +93,6 @@ opam install sqlite3
 - make sure `OCAMLLIB` is properly set using a Windows-style path (e.g. `C:\OCaml\lib`). This is known to cause `opam install sqlite3` to fail.
 - check the output of `ocamlopt -config` (should contain `native_c_compiler: x86_64-w64-mingw32-gcc -O -mms-bitfields -Wall -Wno-unused`)
 
-### Bonus
+### Misc
 
-You can install `opam install depext-cygwinports`, so that `opam depext` is aware of Cygwin packages that need to be installed. But, this shouldn't be needed if you installed the right packages already.
+`opam depext foobar` should now be able to install the right *Cygwin* packages for your toolchain
