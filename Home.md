@@ -53,6 +53,12 @@ export PATH=$HOME/.opam/system/bin:/usr/x86_64-w64-mingw32/sys-root/mingw/bin/:$
 
 Run `source ~/.bashrc` in any (open) terminals to get the new (proper) environment.
 
+### Install depext-cygwinports
+
+`opam install depext-cygwinports`
+
+Not strictly needed, but the special fixes in `fdopen`'s repository won't kick in until this is installed.
+
 ### Install a bunch of opam packages
 
 Run `opam install zarith batteries stdint fileutils sqlite3`.
