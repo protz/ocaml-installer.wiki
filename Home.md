@@ -61,7 +61,7 @@ Theoretically not needed now that the `x86_64-mingw32-*` packages are in the mai
 
 ### Install a bunch of opam packages
 
-Run `opam install zarith batteries stdint fileutils sqlite3`.
+Run `opam install zarith batteries stdint fileutils sqlite3 yojson`.
 
 If `opam` fails to install a package (e.g. `sqlite3`), try again `opam install sqlite3`.
 
