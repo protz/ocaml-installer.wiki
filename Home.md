@@ -43,7 +43,7 @@ Run the second part of the sanity check again, to make sure you still have one `
 
 ### Configure your initial OPAM setup
 
-Run `opam init`, and **decline** to let it customize your `~/.bash_profile`. Instead, add the following to your `~/.bashrc`:
+In *Cygwin Terminal*, run `opam init`, and **decline** to let it customize your `~/.bash_profile`. Instead, add the following to your `~/.bashrc`:
 
 ```
 export CAML_LD_LIBRARY_PATH=$HOME/.opam/system/lib/stublibs:/cygdrive/c/OCaml/lib/stublibs
