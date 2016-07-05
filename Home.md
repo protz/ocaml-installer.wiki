@@ -23,21 +23,21 @@ Download and launch the installer from http://protz.github.io/ocaml-installer/; 
 
 **Note**: on Windows 8.1 and above, the OCaml installer will fail to launch Cygwin's setup.exe. In that case, launch it manually (it has been downloaded to your desktop).
 
-Here's the list of packages you'll need (the installer doesn't pre-check all of them).
-- wget
-- make
+Here's the list of Cygwin packages you'll need (the installer doesn't pre-check all of them).
 - automake
+- diffutils
+- libreadline
+- make
 - m4
 - mingw64-x86_64-gcc-core
+- mingw64-x86_64-gmp
+- mingw64-x86_64-openssl
 - mingw64-x86_64-pkg-config
+- mingw64-x86_64-sqlite3
 - patch
 - rlwrap
-- libreadline
-- diffutils
 - unzip
-- mingw64-x86_64-openssl
-- mingw64-x86_64-sqlite3
-- mingw64-x86_64-gmp
+- wget
 
 Run the second part of the sanity check again, to make sure you still have one `ocaml` and one `flexlink` binary.
 
