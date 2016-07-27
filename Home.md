@@ -67,6 +67,18 @@ If `opam` fails to install a package (e.g. `sqlite3`), try again `opam install s
 
 ### Troubleshooting
 
+- If OPAM complains that it cannot install a file into `~/.opam/system/bin` because it already exists, for instance:
+
+```
+# install: cannot create regular file '/cygdrive/d/cygwin/home/protz/.opam/system/bin/bdump': File exists
+```
+
+then you're hitting https://github.com/ocaml/opam/issues/2313 and you need to remove locally the `package.install` file. In this case:
+
+```
+rm ~/.opam/repo/default/packages/biniou/biniou.1.0.12/files/biniou.install
+```
+
 - If OPAM complains that the system dependency on GMP cannot be found, and if you're positive that the cygwin package `mingw64-x86_64-gmp` is installed, then open the Cygwin terminal and fake the installation of OPAM package conf-gmp:
 
 ```
