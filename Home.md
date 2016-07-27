@@ -79,6 +79,13 @@ then you're hitting https://github.com/ocaml/opam/issues/2313 and you need to re
 rm ~/.opam/repo/default/packages/biniou/biniou.1.0.12/files/biniou.install
 ```
 
+- If you're trying to install `ppx_deriving` and friends, you need these two commands:
+
+```
+protz@Joprotze-Z420:~/.opam/system/lib $ find . -iname '*.cmxs' -exec chmod a+x {} \;
+protz@Joprotze-Z420:~/.opam/system/lib/ppx_deriving $ cp ppx_deriving ppx_deriving.exe
+```
+
 - If OPAM complains that the system dependency on GMP cannot be found, and if you're positive that the cygwin package `mingw64-x86_64-gmp` is installed, then open the Cygwin terminal and fake the installation of OPAM package conf-gmp:
 
 ```
