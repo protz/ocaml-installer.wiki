@@ -115,3 +115,8 @@ opam install sqlite3
 ### Misc
 
 `opam depext foobar` should now be able to install the right *Cygwin* packages for your toolchain
+
+### Every command in cygwin is extremely slow?
+
+See the solution here:
+https://gist.github.com/k-takata/9b8d143f0f3fef5abdab#solution-2-disable-db-in-etcnsswitchconf
