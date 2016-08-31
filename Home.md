@@ -69,52 +69,38 @@ If `opam` fails to install a package (e.g. `sqlite3`), try again `opam install s
 
 - If OPAM complains that it cannot install a file into `~/.opam/system/bin` because it already exists, for instance:
 
-```
-# install: cannot create regular file '/cygdrive/d/cygwin/home/protz/.opam/system/bin/bdump': File exists
-```
+        # install: cannot create regular file '/cygdrive/d/cygwin/home/protz/.opam/system/bin/bdump': File exists
 
-then you're hitting https://github.com/ocaml/opam/issues/2313 and you need to remove locally the `package.install` file. In this case:
+    then you're hitting https://github.com/ocaml/opam/issues/2313 and you need to remove locally the `package.install` file. In this case:
 
-```
-rm ~/.opam/repo/default/packages/biniou/biniou.1.0.12/files/biniou.install
-```
-
-- If you're trying to install `ppx_deriving` and friends, you need these two commands:
-
-```
-protz@Joprotze-Z420:~/.opam/system/lib $ find . -iname '*.cmxs' -exec chmod a+x {} \;
-protz@Joprotze-Z420:~/.opam/system/lib/ppx_deriving $ cp ppx_deriving ppx_deriving.exe
-```
+        rm ~/.opam/repo/default/packages/biniou/biniou.1.0.12/files/biniou.install
 
 - If OPAM complains that the system dependency on GMP cannot be found, and if you're positive that the cygwin package `mingw64-x86_64-gmp` is installed, then open the Cygwin terminal and fake the installation of OPAM package conf-gmp:
 
-```
-$ opam install --fake conf-gmp
-```
+        $ opam install --fake conf-gmp
 
 - If, building miTLS, you get:
 
-```
-** Cannot resolve symbols for C:/cygwin/home/protz/.opam/system/lib/sqlite3\libsqlite3_stubs.a(sqlite3_stubs.o):
- sqlite3_enable_load_extension
-```
+        ** Cannot resolve symbols for C:/cygwin/home/protz/.opam/system/lib/sqlite3\libsqlite3_stubs.a(sqlite3_stubs.o):
+         sqlite3_enable_load_extension
 
-then:
+    then:
 
-```
-opam remove sqlite3
-export SQLITE3_DISABLE_LOADABLE_EXTENSIONS=1
-opam install sqlite3
-```
+        opam remove sqlite3
+        export SQLITE3_DISABLE_LOADABLE_EXTENSIONS=1
+        opam install sqlite3
 
 - OPAM pretends to call `curl` but really it's only calling `wget`; make sure `wget` is installed
 - make sure your OCaml executable is the right one (`where ocaml`)
 - make sure `OCAMLLIB` is properly set using a Windows-style path (e.g. `C:\OCaml\lib`). This is known to cause `opam install sqlite3` to fail.
 - check the output of `ocamlopt -config` (should contain `native_c_compiler: x86_64-w64-mingw32-gcc -O -mms-bitfields -Wall -Wno-unused`)
 
-### Misc
+### Package-specific hints:
 
-- `opam depext foobar` should now be able to install the right *Cygwin* packages for your toolchain
+- **Installing *ppx_deriving* and friends:** you need these two commands:
+
+        protz@Joprotze-Z420:~/.opam/system/lib $ find . -iname '*.cmxs' -exec chmod a+x {} \;
+        protz@Joprotze-Z420:~/.opam/system/lib/ppx_deriving $ cp ppx_deriving ppx_deriving.exe
 
 - **Installing *ctypes*:** first, you need the *libffi* library installed in *Cygwin*, but in a ***MinGW variant***. So, you must start cygwin-setup-x86_64.exe and choose installation of a package named: `mingw64-x86_64-libffi` (*not* simple "libffi"). After installing it, you can verify by typing in Cygwin Terminal: `pkg-config --list-all` (it should show "libffi").
 - **Installing and running *utop*:** After successfully installing through Cygwin Terminal with `opam install utop` (note: you'll need the hint above in "Troubleshooting" about removing *.install* files), you will see a message:
@@ -133,6 +119,10 @@ opam install sqlite3
         set PATH=%HOME%\.opam\system\bin;%PATH%
         set PATH=%HOME%\.opam\system\lib\stublibs;%PATH%
         utop
+
+### Misc
+
+`opam depext foobar` should now be able to install the right *Cygwin* packages for your toolchain
 
 
 ### Every command in cygwin is extremely slow?
