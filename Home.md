@@ -114,9 +114,26 @@ opam install sqlite3
 
 ### Misc
 
-`opam depext foobar` should now be able to install the right *Cygwin* packages for your toolchain
+- `opam depext foobar` should now be able to install the right *Cygwin* packages for your toolchain
 
 - **Installing *ctypes*:** first, you need the *libffi* library installed in *Cygwin*, but in a ***MinGW variant***. So, you must start cygwin-setup-x86_64.exe and choose installation of a package named: `mingw64-x86_64-libffi` (*not* simple "libffi"). After installing it, you can verify by typing in Cygwin Terminal: `pkg-config --list-all` (it should show "libffi").
+- **Installing and running *utop*:** After successfully installing through Cygwin Terminal with `opam install utop` (note: you'll need the hint above in "Troubleshooting" about removing *.install* files), you will see a message:
+
+        =-=- utop.1.19.3 installed successfully -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+        => UTop does not work inside a cygwin terminal (mintty, urxvt,...). Use
+           cmd.exe, ConsoleZ or a similar
+            terminal emulator.
+
+    so, you can't run *utop* in Cygwin Terminal, but you must do this in normal *cmd.exe* window. For this to work correctly, you must set your PATH properly. To make it slightly easier, while still in Cygwin Terminal, type the following:
+
+        cd $HOME && cmd /c start cmd
+
+    It should start a new *cmd.exe* window, with Cygwin environment variables already set (specifically, $HOME). There, you should be able to start *utop* by typing the following commands:
+
+        set PATH=%HOME%\.opam\system\bin;%PATH%
+        set PATH=%HOME%\.opam\system\lib\stublibs;%PATH%
+        utop
+
 
 ### Every command in cygwin is extremely slow?
 
