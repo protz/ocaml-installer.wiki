@@ -103,6 +103,14 @@ If `opam` fails to install a package (e.g. `sqlite3`), try again `opam install s
         protz@Joprotze-Z420:~/.opam/system/lib/ppx_deriving $ cp ppx_deriving ppx_deriving.exe
 
 - **Installing *ctypes*:** first, you need the *libffi* library installed in *Cygwin*, but in a ***MinGW variant***. So, you must start cygwin-setup-x86_64.exe and choose installation of a package named: `mingw64-x86_64-libffi` (*not* simple "libffi"). After installing it, you can verify by typing in Cygwin Terminal: `pkg-config --list-all` (it should show "libffi").
+    
+    FIXME: trying to load ctypes in utop unfortunately fails for me for now ([full transcript here](https://gist.github.com/akavel/a79998df8ea9520f8048b970f8a42975)):
+
+        utop # #require "ctypes.foreign";;
+        Error: Reference to undefined global `Ctypes_closure_properties'
+
+    There's some comment that ["a static version of libffi" might work](https://github.com/ocamllabs/ocaml-ctypes/issues/198#issuecomment-60273187), but I don't know yet how to do this for use in utop.
+
 - **Installing and running *utop*:** After successfully installing through Cygwin Terminal with `opam install utop` (note: you'll need the hint above in "Troubleshooting" about removing *.install* files), you will see a message:
 
         =-=- utop.1.19.3 installed successfully -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
