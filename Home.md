@@ -109,7 +109,7 @@ If `opam` fails to install a package (e.g. `sqlite3`), try again `opam install s
         utop # #require "ctypes.foreign";;
         Error: Reference to undefined global `Ctypes_closure_properties'
 
-    There's some comment that ["a static version of libffi" might work](https://github.com/ocamllabs/ocaml-ctypes/issues/198#issuecomment-60273187), but I don't know yet how to do this for use in utop.
+    There's [some comment](http://lists.ocaml.org/pipermail/ctypes/2015-May/000178.html) that ["a static version of libffi" might work](https://github.com/ocamllabs/ocaml-ctypes/issues/198#issuecomment-60273187), but I don't know yet how to do this for use in utop.
 
 - **Installing and running *utop*:** After successfully installing through Cygwin Terminal with `opam install utop` (note: you'll need the hint above in "Troubleshooting" about removing *.install* files), you will see a message:
 
