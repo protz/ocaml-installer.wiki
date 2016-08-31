@@ -116,6 +116,8 @@ opam install sqlite3
 
 `opam depext foobar` should now be able to install the right *Cygwin* packages for your toolchain
 
+- **Installing *ctypes*:** first, you need the *libffi* library installed in *Cygwin*, but in a ***MinGW variant***. So, you must start cygwin-setup-x86_64.exe and choose installation of a package named: `mingw64-x86_64-libffi` (*not* simple "libffi"). After installing it, you can verify by typing in Cygwin Terminal: `pkg-config --list-all` (it should show "libffi").
+
 ### Every command in cygwin is extremely slow?
 
 See the solution here:
