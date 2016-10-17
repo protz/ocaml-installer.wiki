@@ -49,6 +49,7 @@ In *Cygwin Terminal*, run `opam init`, and **decline** to let it customize your 
 export CAML_LD_LIBRARY_PATH=$HOME/.opam/system/lib/stublibs:/cygdrive/c/OCaml/lib/stublibs
 export MANPATH=$HOME/.opam/system/man:$MANPATH
 export PATH=$HOME/.opam/system/bin:/usr/x86_64-w64-mingw32/sys-root/mingw/bin/:$PATH
+export CAMLP4LIB=C:/OCaml/lib/camlp4
 ```
 
 Run `source ~/.bashrc` in any (open) terminals to get the new (proper) environment.
