@@ -129,6 +129,27 @@ If `opam` fails to install a package (e.g. `sqlite3`), try again `opam install s
         set PATH=%HOME%\.opam\system\lib\stublibs;%PATH%
         utop
 
+- **Merlin** works very well but does not install with my current installer.
+
+I ran:
+
+```
+protz@Joprotze-Z420:~/Code/merlin (master) $ ./configure --prefix ~/.opam/system && make && make install
+```
+
+then I have in my `~/.vimrc` the following, to make sure that `ocamlmerlin` can be found in all cases (Cygwin vs non-Cygwin on Windows, but also other setups):
+
+```
+execute "silent !which cygpath > /dev/null 2>&1"
+if v:shell_error == "0"
+  let g:opamshare = system('cygpath $(opam config var share) | tr -d ''[:space:]''')
+else
+  let g:opamshare = substitute(system('opam config var share'),'\n$','','''')
+endif
+execute "set rtp+=" . g:opamshare . "/merlin/vim"
+execute "set rtp+=" . g:opamshare . "/ocamlmerlin/vim"
+```
+
 ### Misc
 
 `opam depext foobar` should now be able to install the right *Cygwin* packages for your toolchain
