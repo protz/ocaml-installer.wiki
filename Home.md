@@ -76,6 +76,9 @@ If `opam` fails to install a package (e.g. `sqlite3`), try again `opam install s
 
         rm ~/.opam/repo/default/packages/biniou/biniou.1.0.12/files/biniou.install
 
+- If that still doesn't work, a very subtle solution involves running in a separate terminal:
+  `protz@Joprotze-Z420:~/.opam/system/bin $ while true; do \rm bdump.exe; done`
+
 - If OPAM complains that the system dependency on GMP cannot be found, and if you're positive that the cygwin package `mingw64-x86_64-gmp` is installed, then open the Cygwin terminal and fake the installation of OPAM package conf-gmp:
 
         $ opam install --fake conf-gmp
