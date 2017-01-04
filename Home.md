@@ -38,7 +38,8 @@ Here's the list of Cygwin packages you'll need (the installer doesn't pre-check 
 - rlwrap
 - unzip
 - wget
-
+- git
+ 
 Run the second part of the sanity check again, to make sure you still have one `ocaml` and one `flexlink` binary.
 
 ### Configure your initial OPAM setup
